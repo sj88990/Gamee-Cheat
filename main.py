@@ -258,7 +258,7 @@ def send_score(score, time_play, checksum, token, game_url, game_id_):
 
 
 def game_link(url):
-    match = re.search(r'game-bot/([\w-]+)', url)
+    match = re.search(r'/game-bot/([\w-]+)', url)
     if match:
         game_code = match.group(1)
         print("/game-bot/" + game_code)
@@ -301,4 +301,5 @@ def start_polling():
             else:
                 window["-run-"].update(result)
 
-start_polling()
+if __name__ == "__main__":
+    start_polling()
